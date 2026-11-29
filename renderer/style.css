@@ -1,0 +1,252 @@
+:root {
+  --bg: #0f1220;
+  --panel: #171b2d;
+  --panel2: #1e2338;
+  --border: #2a3050;
+  --text: #e7eaf5;
+  --muted: #8b92b3;
+  --accent: #5b8cff;
+  --up: #2dd4a0;
+  --down: #ff6b81;
+  --major: #2a3458;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand { font-size: 17px; font-weight: 700; }
+.accent { color: var(--accent); }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#feed-input {
+  width: 340px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  outline: none;
+}
+#feed-input:focus { border-color: var(--accent); }
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(440px, 5fr) minmax(360px, 4fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.panel-head h2 { margin: 0; font-size: 16px; }
+.panel-sub { display: flex; gap: 10px; align-items: baseline; }
+.muted { color: var(--muted); font-size: 12px; }
+.mono { font-family: "SFMono-Regular", Consolas, monospace; color: var(--muted); }
+
+.status { font-size: 12px; color: var(--muted); }
+.status.ok { color: var(--up); }
+.status.err { color: var(--down); }
+
+.filter {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  outline: none;
+}
+.filter:focus { border-color: var(--accent); }
+
+.table-wrap {
+  max-height: calc(100vh - 250px);
+  overflow: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel2);
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:hover { background: var(--panel2); }
+tbody tr.major { background: var(--major); }
+td.code { font-weight: 700; color: var(--accent); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+.empty { color: var(--muted); padding: 18px 6px; text-align: center; line-height: 1.6; }
+
+/* Погода */
+.weather-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.weather-top h2 { margin: 0; font-size: 16px; }
+#city-input {
+  width: 220px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  outline: none;
+}
+#city-input:focus { border-color: var(--accent); }
+
+.weather-body { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.weather-now { min-width: 150px; }
+.weather-city { font-size: 15px; color: var(--muted); }
+.weather-temp { font-size: 42px; font-weight: 700; line-height: 1.05; }
+.weather-desc { color: var(--muted); }
+.weather-details { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13px; }
+.weather-details span { color: var(--text); font-weight: 600; }
+.weather-daily { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+.day-chip {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 72px;
+}
+.day-date { font-size: 11px; color: var(--muted); }
+.day-icon { font-size: 20px; margin: 4px 0; }
+.day-temp { font-size: 12px; }
+
+.feeds { display: flex; flex-direction: column; gap: 12px; }
+
+.feed-card {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.feed-head h3 {
+  margin: 0;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feed-actions { display: flex; gap: 6px; }
+.feed-actions button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  line-height: 1;
+}
+.feed-actions button:hover { color: var(--text); border-color: var(--accent); }
+
+.feed-items { list-style: none; margin: 0; padding: 0; }
+.feed-items li {
+  padding: 7px 2px;
+  border-top: 1px solid var(--border);
+}
+.feed-items a {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+}
+.feed-items a:hover { color: var(--accent); }
+.pubdate {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.feed-items .loading, .feed-items .error { color: var(--muted); font-size: 12px; }
+.feed-items .error { color: var(--down); }

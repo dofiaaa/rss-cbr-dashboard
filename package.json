@@ -1,0 +1,37 @@
+{
+  "name": "rss-cbr-dashboard",
+  "version": "1.0.0",
+  "description": "Дашборд для Windows: подключаемые RSS-ленты и курсы валют ЦБ РФ",
+  "main": "main.js",
+  "author": "lead",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "node test-data.js",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ru.example.rsscbrdashboard",
+    "productName": "RSS-CBR-Dashboard",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  }
+}

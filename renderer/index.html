@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'" />
+  <title>Дашборд: RSS + ЦБ РФ + погода</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Дашборд <span class="accent">RSS + ЦБ РФ + погода</span></div>
+    <div class="controls">
+      <input id="feed-input" type="url" placeholder="Вставьте URL RSS-ленты и нажмите Enter" />
+      <button id="add-feed" class="btn">Добавить RSS</button>
+      <select id="interval">
+        <option value="0">Обновление: выкл</option>
+        <option value="60000">Каждую минуту</option>
+        <option value="300000" selected>Каждые 5 минут</option>
+        <option value="900000">Каждые 15 минут</option>
+      </select>
+      <button id="refresh-all" class="btn btn-primary">Обновить всё</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel weather-panel">
+      <div class="weather-top">
+        <h2>Погода</h2>
+        <input id="city-input" type="text" placeholder="Город (например, Москва)" />
+        <button id="city-apply" class="btn">Сменить город</button>
+        <span id="weather-status" class="status"></span>
+      </div>
+      <div class="weather-body">
+        <div class="weather-now">
+          <div id="weather-city" class="weather-city">—</div>
+          <div id="weather-temp" class="weather-temp">—</div>
+          <div id="weather-desc" class="weather-desc">—</div>
+        </div>
+        <div class="weather-details">
+          <div>Ощущается: <span id="weather-feels">—</span></div>
+          <div>Ветер: <span id="weather-wind">—</span></div>
+          <div>Влажность: <span id="weather-humidity">—</span></div>
+        </div>
+        <div id="weather-daily" class="weather-daily"></div>
+      </div>
+    </section>
+
+    <div class="grid">
+    <section class="panel rates-panel">
+      <div class="panel-head">
+        <h2>Курсы ЦБ РФ</h2>
+        <div class="panel-sub">
+          <span id="cbr-date" class="muted">—</span>
+          <span id="cbr-status" class="status"></span>
+        </div>
+      </div>
+      <input id="cbr-filter" class="filter" type="text" placeholder="Поиск валюты: USD, EUR, доллар…" />
+      <div class="table-wrap">
+        <table id="cbr-table">
+          <thead>
+            <tr>
+              <th>Код</th>
+              <th>Валюта</th>
+              <th class="num">Номинал</th>
+              <th class="num">Курс, ₽</th>
+              <th class="num">Δ</th>
+              <th class="num">Δ%</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="cbr-empty" class="empty" hidden>Ничего не найдено</div>
+    </section>
+
+    <section class="panel feeds-panel">
+      <div class="panel-head">
+        <h2>RSS-ленты</h2>
+        <span id="feeds-status" class="status"></span>
+      </div>
+      <div id="feeds" class="feeds"></div>
+      <div id="feeds-empty" class="empty">
+        Пока нет лент. Добавьте RSS-адрес в поле сверху, например:<br />
+        <span class="mono">https://tass.ru/rss/v2.xml</span>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
